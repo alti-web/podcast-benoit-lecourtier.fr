@@ -15,6 +15,17 @@ const currentPath = Astro.url.pathname;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="google-site-verification" content="9GrWBL_9zW8RwJ8-R5yURm6VsRx9hCTPZJnIxCzp0jM" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical || `https://podcast-benoit-lecourtier.fr${currentPath}`} />
+    <meta property="og:site_name" content="Podcast Benoit Lecourtier" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonical || `https://podcast-benoit-lecourtier.fr${currentPath}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
