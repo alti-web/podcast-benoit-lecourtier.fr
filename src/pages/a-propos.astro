@@ -1,0 +1,184 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { reviews } from "../data/reviews";
+import { episodes } from "../data/episodes";
+import "../styles/global.css";
+
+const title = "Benoit Lecourtier — Consultant SEO Freelance | Parcours, Avis & Expertise";
+const description = "Découvrez le parcours de Benoit Lecourtier, consultant SEO freelance à Toulon. Fondateur de Lecourtier.net et Alti-Web.fr. Avis clients, expertise et engagements.";
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Benoit Lecourtier",
+      "jobTitle": "Consultant SEO Freelance",
+      "url": "https://podcast-benoit-lecourtier.fr/a-propos",
+      "image": "https://podcast-benoit-lecourtier.fr/benoit-lecourtier.jpg",
+      "description": "Consultant SEO freelance basé à Toulon. Fondateur de Lecourtier.net et Alti-Web.fr.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Toulon",
+        "addressCountry": "FR"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/benoit-lecourtier/",
+        "https://lecourtier.net",
+        "https://alti-web.fr"
+      ],
+      "knowsAbout": [
+        "SEO",
+        "Référencement naturel",
+        "Marketing digital",
+        "Développement web",
+        "React",
+        "Next.js",
+        "Astro",
+        "Shopify"
+      ]
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "AggregateRating",
+      "itemReviewed": {
+        "@type": "Person",
+        "name": "Benoit Lecourtier"
+      },
+      "ratingValue": "5",
+      "bestRating": "5",
+      "ratingCount": String(reviews.length)
+    })} />
+  </Fragment>
+
+  <!-- Hero -->
+  <section class="bg-white border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-4 py-16">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-primary mb-6 leading-tight">
+        Qui est Benoit Lecourtier ?
+      </h1>
+      <p class="text-lg text-muted leading-relaxed">
+        Consultant SEO freelance basé à Toulon, développeur web et entrepreneur. Fondateur de
+        <a href="https://lecourtier.net" target="_blank" rel="noopener" class="text-highlight hover:underline">Lecourtier.net</a> et
+        <a href="https://alti-web.fr" target="_blank" rel="noopener" class="text-highlight hover:underline">Alti-Web.fr</a>.
+      </p>
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4 py-12 space-y-16">
+
+    <!-- Parcours -->
+    <section>
+      <h2 class="text-2xl font-bold text-primary mb-6">Mon parcours</h2>
+      <div class="space-y-4 text-primary/80 leading-relaxed">
+        <p>
+          Mon histoire avec le web commence par une reconversion professionnelle. Après plusieurs années dans un tout autre domaine, j'ai découvert le développement web et le référencement naturel — et ça a été une révélation. J'ai plongé tête la première dans cet univers, me formant en autodidacte puis auprès de professionnels reconnus.
+        </p>
+        <p>
+          Aujourd'hui, je cumule une double casquette de développeur et de consultant SEO. C'est cette combinaison technique + stratégique qui fait ma force : je comprends aussi bien le code que les algorithmes de Google, et je sais faire parler les deux ensemble.
+        </p>
+        <p>
+          J'ai fondé <a href="https://lecourtier.net" target="_blank" rel="noopener" class="text-highlight hover:underline font-medium">Lecourtier.net</a> pour accompagner les entrepreneurs, TPE et PME dans leur visibilité en ligne. En parallèle, <a href="https://alti-web.fr" target="_blank" rel="noopener" class="text-highlight hover:underline font-medium">Alti-Web.fr</a> est ma vitrine pour la création de sites web performants.
+        </p>
+        <p>
+          Ce podcast est né d'une envie : partager ce que j'apprends au quotidien, vulgariser le SEO et le marketing digital, et donner aux entrepreneurs les clés pour prendre les bonnes décisions. Pas de jargon inutile, pas de promesses vides — juste du concret.
+        </p>
+      </div>
+    </section>
+
+    <!-- Expertise -->
+    <section>
+      <h2 class="text-2xl font-bold text-primary mb-6">Mes expertises</h2>
+      <div class="space-y-4 text-primary/80 leading-relaxed">
+        <p>
+          Le <strong>référencement naturel (SEO)</strong> est mon cœur de métier. Audit technique, stratégie de contenu, SEO local, netlinking, optimisation des Core Web Vitals — j'interviens sur l'ensemble de la chaîne pour construire une visibilité durable sur Google.
+        </p>
+        <p>
+          Côté développement, je travaille avec des technologies modernes : <strong>React, Next.js, Astro JS, Shopify</strong>. Je conçois des sites rapides, accessibles et pensés pour le SEO dès la première ligne de code. Ce site lui-même est construit avec Astro — la preuve par l'exemple.
+        </p>
+        <p>
+          Ma vision de la <strong>stratégie digitale</strong> est pragmatique. Je ne vends pas du rêve, je construis des résultats mesurables. Chaque recommandation que je fais chez <a href="https://lecourtier.net" target="_blank" rel="noopener" class="text-highlight hover:underline">Lecourtier.net</a> est fondée sur des données, testée sur le terrain et adaptée au contexte de chaque client.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+        {["SEO & Référencement", "React / Next.js", "Astro JS", "Shopify", "SEO Local", "Stratégie de contenu", "Audit technique", "Core Web Vitals"].map((skill) => (
+          <div class="bg-light border border-gray-200 rounded-lg py-3 px-4 text-sm font-medium text-primary text-center">
+            {skill}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Engagements -->
+    <section>
+      <h2 class="text-2xl font-bold text-primary mb-6">Mes engagements</h2>
+      <div class="space-y-4 text-primary/80 leading-relaxed">
+        <p>
+          Je crois que le web doit être accessible à tous. C'est pourquoi je propose un <strong>accompagnement gratuit pour les associations</strong> qui n'ont pas les moyens de se payer un consultant SEO. C'est ma manière de contribuer, à mon échelle, à un web plus équitable.
+        </p>
+        <p>
+          Je m'engage également sur les sujets d'<strong>accessibilité numérique et de handicap</strong>. Un site web performant, c'est un site que tout le monde peut utiliser. L'inclusion n'est pas une option, c'est un standard que je m'impose sur chaque projet.
+        </p>
+        <p>
+          Ma charte <strong>RSE</strong> guide chacune de mes décisions professionnelles : transparence avec mes clients, respect de l'environnement numérique (sites légers, hébergement vert quand c'est possible), et éthique dans mes pratiques SEO. Pas de black hat, pas de raccourcis — du travail propre qui dure.
+        </p>
+      </div>
+    </section>
+
+    <!-- Épisodes recommandés -->
+    <section>
+      <h2 class="text-2xl font-bold text-primary mb-6">Épisodes à ne pas manquer</h2>
+      <div class="space-y-4">
+        {episodes.slice(0, 3).map((episode) => (
+          <a href={`/podcast/${episode.slug}`} class="block bg-white border border-gray-200 rounded-xl p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center gap-4">
+              <span class="bg-highlight/10 text-highlight font-bold text-sm py-1 px-3 rounded-full">#{episode.number}</span>
+              <div>
+                <h3 class="font-bold text-primary">{episode.title}</h3>
+                <p class="text-sm text-muted">{episode.duration} — {new Date(episode.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Avis détaillés -->
+    <section id="avis">
+      <h2 class="text-2xl font-bold text-primary mb-2">Avis sur Benoit Lecourtier et Lecourtier.net</h2>
+      <p class="text-muted mb-8">Retours détaillés de clients accompagnés en SEO, développement web et stratégie digitale.</p>
+      <div class="space-y-6">
+        {reviews.map((review) => (
+          <div class="bg-white border border-gray-200 rounded-xl p-6">
+            <div class="flex items-center gap-1 mb-3">
+              {[...Array(review.rating)].map(() => (
+                <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+              ))}
+            </div>
+            <p class="text-primary leading-relaxed mb-4">{review.detailed || review.text}</p>
+            <div class="text-sm">
+              <span class="font-semibold text-primary">{review.name}</span>
+              <span class="text-muted"> — {review.sector}, {review.city}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-gradient-to-r from-primary to-accent rounded-2xl p-8 text-white text-center">
+      <h2 class="text-2xl font-bold mb-3">Besoin d'un accompagnement SEO ?</h2>
+      <p class="text-gray-300 mb-6 max-w-lg mx-auto">Contactez-moi pour discuter de votre projet et découvrir comment améliorer votre visibilité en ligne.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="https://lecourtier.net" target="_blank" rel="noopener" class="bg-highlight text-white font-semibold py-3 px-6 rounded-lg hover:bg-highlight/90 transition-colors">
+          Visiter Lecourtier.net
+        </a>
+        <a href="https://www.linkedin.com/in/benoit-lecourtier/" target="_blank" rel="noopener" class="bg-white/10 text-white font-semibold py-3 px-6 rounded-lg hover:bg-white/20 transition-colors">
+          Me suivre sur LinkedIn
+        </a>
+      </div>
+    </section>
+
+  </div>
+</Layout>

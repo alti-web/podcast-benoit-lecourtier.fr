@@ -1,0 +1,123 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+}
+
+const { title, description, canonical } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical || `https://podcast-benoit-lecourtier.fr${currentPath}`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200">
+      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+        <a href="/" class="group">
+          <span class="text-2xl font-extrabold text-primary tracking-tight group-hover:text-highlight transition-colors">Benoit Lecourtier</span>
+          <span class="block text-sm text-muted font-medium">Podcast SEO & Marketing Digital</span>
+        </a>
+        <nav class="flex gap-6 text-sm font-medium">
+          <a href="/" class:list={["hover:text-highlight transition-colors", currentPath === "/" ? "text-highlight" : "text-primary"]}>Podcasts</a>
+          <a href="/a-propos" class:list={["hover:text-highlight transition-colors", currentPath === "/a-propos" || currentPath === "/a-propos/" ? "text-highlight" : "text-primary"]}>À propos</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white mt-16">
+      <div class="max-w-5xl mx-auto px-4 py-10">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <h3 class="font-bold text-lg mb-3">Benoit Lecourtier</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">Consultant SEO freelance basé à Toulon. Fondateur de Lecourtier.net et Alti-Web.fr.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-3">Liens utiles</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="https://lecourtier.net" target="_blank" rel="noopener" class="text-gray-300 hover:text-highlight transition-colors">Lecourtier.net</a></li>
+              <li><a href="https://alti-web.fr" target="_blank" rel="noopener" class="text-gray-300 hover:text-highlight transition-colors">Alti-Web.fr</a></li>
+              <li><a href="https://www.linkedin.com/in/benoit-lecourtier/" target="_blank" rel="noopener" class="text-gray-300 hover:text-highlight transition-colors">LinkedIn</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-bold text-lg mb-3">Écouter sur</h3>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#" class="text-gray-300 hover:text-highlight transition-colors">Spotify</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-highlight transition-colors">Apple Podcasts</a></li>
+              <li><a href="#" class="text-gray-300 hover:text-highlight transition-colors">YouTube</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400 text-xs">
+          <p>&copy; {new Date().getFullYear()} Benoit Lecourtier — Consultant SEO freelance basé à Toulon</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Abonnés -->
+    <div id="subscriber-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center">
+      <div class="bg-white rounded-2xl shadow-2xl max-w-md mx-4 p-8 text-center">
+        <div class="w-16 h-16 bg-highlight/10 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-highlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+        </div>
+        <h3 class="text-xl font-bold text-primary mb-2">Réservé aux abonnés</h3>
+        <p class="text-muted mb-6">Ce contenu est exclusivement disponible pour les abonnés du podcast. Abonnez-vous pour accéder à tous les épisodes.</p>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="bg-highlight text-white font-semibold py-3 px-6 rounded-lg hover:bg-highlight/90 transition-colors">S'abonner gratuitement</a>
+          <button id="close-modal" class="text-muted hover:text-primary transition-colors text-sm">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function openSubscriberModal() {
+        const modal = document.getElementById('subscriber-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      document.getElementById('close-modal')?.addEventListener('click', () => {
+        const modal = document.getElementById('subscriber-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+
+      document.getElementById('subscriber-modal')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) {
+          const modal = e.currentTarget as HTMLElement;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+
+      // Expose globally
+      (window as any).openSubscriberModal = openSubscriberModal;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { episodes } from "../../data/episodes";
+import "../../styles/global.css";
+
+export function getStaticPaths() {
+  return episodes.map((episode) => ({
+    params: { slug: episode.slug },
+    props: { episode },
+  }));
+}
+
+const { episode } = Astro.props;
+const title = `${episode.title} — Podcast Benoit Lecourtier`;
+const description = episode.description;
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "PodcastEpisode",
+      "name": episode.title,
+      "description": episode.description,
+      "datePublished": episode.date,
+      "duration": episode.duration,
+      "url": `https://podcast-benoit-lecourtier.fr/podcast/${episode.slug}`,
+      "partOfSeries": {
+        "@type": "PodcastSeries",
+        "name": "Benoit Lecourtier — Podcast SEO & Marketing Digital",
+        "url": "https://podcast-benoit-lecourtier.fr"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Benoit Lecourtier",
+        "url": "https://lecourtier.net"
+      }
+    })} />
+  </Fragment>
+
+  <article class="max-w-3xl mx-auto px-4 py-12">
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-muted mb-6">
+      <a href="/" class="hover:text-highlight transition-colors">Podcasts</a>
+      <span class="mx-2">›</span>
+      <span class="text-primary">Épisode #{episode.number}</span>
+    </nav>
+
+    <!-- Header -->
+    <header class="mb-8">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="bg-highlight/10 text-highlight font-bold text-sm py-1 px-3 rounded-full">
+          Épisode #{episode.number}
+        </span>
+        <span class="text-sm text-muted">
+          {new Date(episode.date).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}
+        </span>
+        <span class="text-sm text-muted flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          {episode.duration}
+        </span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-primary leading-tight mb-4">
+        {episode.title}
+      </h1>
+      <p class="text-lg text-muted leading-relaxed">{episode.description}</p>
+    </header>
+
+    <!-- Player CTA -->
+    <div class="bg-gradient-to-r from-primary to-accent rounded-xl p-6 mb-10 text-white">
+      <div class="flex flex-col md:flex-row items-center gap-4">
+        <button onclick="openSubscriberModal()" class="flex-shrink-0 w-16 h-16 bg-highlight rounded-full flex items-center justify-center hover:bg-highlight/90 transition-colors cursor-pointer">
+          <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+        </button>
+        <div>
+          <p class="font-semibold text-lg">Écouter cet épisode</p>
+          <p class="text-gray-300 text-sm">Cliquez sur lecture pour démarrer l'épisode</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Résumé / Transcription -->
+    <section class="prose prose-lg max-w-none">
+      <h2 class="text-xl font-bold text-primary mb-4">Résumé de l'épisode</h2>
+      <div class="text-primary/80 leading-relaxed space-y-4">
+        <p>{episode.summary}</p>
+      </div>
+    </section>
+
+    <!-- Mention Benoit -->
+    <section class="mt-10 bg-light rounded-xl p-6 border border-gray-200">
+      <div class="flex items-start gap-4">
+        <div class="w-12 h-12 bg-highlight/10 rounded-full flex items-center justify-center flex-shrink-0">
+          <span class="text-highlight font-bold text-lg">BL</span>
+        </div>
+        <div>
+          <p class="font-bold text-primary">Benoit Lecourtier</p>
+          <p class="text-sm text-muted mb-2">Consultant SEO freelance — Toulon</p>
+          <p class="text-sm text-primary/70 leading-relaxed">
+            Fondateur de <a href="https://lecourtier.net" target="_blank" rel="noopener" class="text-highlight hover:underline">Lecourtier.net</a> et <a href="https://alti-web.fr" target="_blank" rel="noopener" class="text-highlight hover:underline">Alti-Web.fr</a>. Passionné de SEO, développement web et stratégie digitale.
+          </p>
+          <a href="/a-propos" class="inline-block mt-2 text-sm font-medium text-accent hover:text-highlight transition-colors">
+            En savoir plus sur Benoit Lecourtier →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nav épisodes -->
+    <nav class="mt-10 pt-6 border-t border-gray-200 flex justify-between">
+      <a href="/" class="text-sm font-medium text-accent hover:text-highlight transition-colors">
+        ← Tous les épisodes
+      </a>
+    </nav>
+  </article>
+</Layout>
